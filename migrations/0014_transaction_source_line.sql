@@ -1,0 +1,24 @@
+-- The dedupe hash moves off the parsed fields onto the verbatim CSV line.
+--
+-- Before 0014:  import_hash = sha256(account | date | amount | raw_description)
+-- From 0014:    import_hash = sha256(account | <the verbatim CSV record>)
+--
+-- The old key was not "this CSV line" but "this CSV line as interpreted by the
+-- adapter I had that day", so any change to parsing invalidated every stored
+-- hash and the next import of the same file would duplicate the whole ledger.
+-- Phase 14 did exactly that to all 537 rows. The verbatim line cannot be
+-- reinterpreted, so remapping a column is now harmless — which is what makes a
+-- user-editable column mapping safe to build. See docs/DECISIONS.md § phase 15.
+--
+-- `source_line` keeps that text on the row so a FUTURE re-parse is repairable
+-- inside the database, with no original export needed. It is audit/repair data:
+-- no spending, budget, forecast or balance query may read it, and the rules
+-- engine keeps matching on `raw_description`.
+--
+-- NULL means "not parsed from a CSV record": rows imported before 0014, and
+-- every manual, telegram, recurring and sibling row (a cash transfer leg or a
+-- split part is not a CSV line). That is also the marker that makes
+-- scripts/rehash-import-lines.ts safely re-runnable, exactly as
+-- `booking_date IS NULL` did for the 0013 repair.
+
+ALTER TABLE transactions ADD COLUMN source_line TEXT;

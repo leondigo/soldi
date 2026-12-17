@@ -1,0 +1,4 @@
+# The secrets Soldi needs. The Deploy to Cloudflare button asks for each name
+# listed here. NAMES ONLY in this file — never commit real values.
+# For local development copy it to .dev.vars (git-ignored).
+SETUP_CODE=

@@ -1,0 +1,766 @@
+/* App tokens, mapped onto the Menefreghista layer (styles/menefreghista.css).
+   The names below are the ones every page already uses; only their values moved.
+   Flat white, no dark mode: the system has one surface. */
+:root {
+  /* Two primaries a step darker than the system's: pure #FEFE33 vanishes on
+     white (1.08:1) and #66B032 was too light to read as income text. */
+  --yellow: #e8e21c;
+  --green: #58a22a;
+  /* Font order. The Helvetica Rounded files are licensed to the owner and never
+     published, so other installs fall through: the same font if the device has
+     it installed, then SF Pro Rounded from the device itself (ui-rounded =
+     Apple's built-in rounded font in Safari), then Arial Rounded (Macs, PCs with
+     Office). Never ship SF Pro or Helvetica files: both licenses forbid it. */
+  --font-core: "Helvetica Rounded", "Helvetica Rounded LT Std", ui-rounded, "SF Pro Rounded",
+    "Arial Rounded MT Bold", "Helvetica Neue", Helvetica, Arial, system-ui, -apple-system, sans-serif;
+  --page: var(--white);
+  --surface: var(--white);
+  --ink: #0a0a0a;
+  --ink-2: var(--grey-600);
+  --muted: var(--grey-500);
+  --grid: var(--grey-200);
+  --baseline: var(--grey-300);
+  --border: var(--grey-200);
+  /* The one primary in play: the data hue for magnitude bars and single-series
+     lines. Interaction (buttons, focus, active states) is black, not this. */
+  --accent: var(--blue);
+  --series-2: var(--green); /* income, next to --accent expenses */
+  /* Money semantics keep red/green at the system's full saturation. */
+  --good: var(--green);
+  --warn: var(--orange);
+  --bad: var(--red);
+  /* Categorical slots follow the RYB wheel hierarchy: primaries, then
+     secondaries, then tertiaries. Red and green are skipped — they mean
+     bad/good here. Fixed order, never cycled. Yellow and yellow-green sit far
+     under 3:1 on white, so chart marks carry a black outline or a direct label. */
+  --cat-1: #0247fe; /* blue */
+  --cat-2: var(--yellow);
+  --cat-3: #8601af; /* purple  = red + blue */
+  --cat-4: #fb9902; /* orange  = red + yellow */
+  --cat-5: #0392ce; /* blue-green */
+  --cat-6: #a7194b; /* red-violet */
+  --cat-7: #b8d41e; /* yellow-green, darkened with the yellow */
+  --cat-8: #3d01a4; /* blue-violet */
+  --cat-other: var(--grey-300);
+}
+
+/* Arial Rounded runs wide: when it is the font in use (lib/font.ts decides),
+   everything sits a little tighter. Text with its own spacing keeps it, except
+   the tight headings, which go one step tighter too. */
+html.font-arial-rounded {
+  letter-spacing: -0.01em;
+  --tracking-tight: -0.04em;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: var(--font-core);
+  font-weight: var(--weight-bold);
+  background: var(--page);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: var(--leading-body);
+}
+
+h1, h2, h3 {
+  margin: 0 0 0.5rem;
+  font-weight: var(--weight-black);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-snug);
+  text-transform: lowercase;
+}
+h2 { font-size: 1.15rem; }
+
+a { color: var(--ink); text-decoration: none; }
+a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+
+/* No max-width: this is tables and charts, not prose — the width is the data's.
+   Prose blocks cap themselves (e.g. 60ch on Advances). The side margin scales
+   with the window (4vw) so wide screens get some air; phones keep the gutter. */
+.layout {
+  padding: var(--space-9) max(var(--gutter-page), 4vw) 3rem;
+}
+
+/* ===== Folder tabs =====
+   Two full-bleed rows built the same way: inactive tabs form one contiguous
+   stripe (black for sections, grey for the open section's screens), the active
+   tab is knocked out to white so the sheet shows through, and its neighbours
+   round their near bottom corner — the corner belongs to the neighbour, not to
+   the active tab. At a row end the active tab rounds its own outer corner.
+   The sub row is separated from the section row by a strip of white. */
+nav.tabs {
+  display: flex;
+  gap: 0;
+  align-items: stretch;
+  background: var(--white); /* what a neighbour's rounded corner reveals */
+}
+nav.tabs a {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  text-align: center;
+  text-transform: lowercase;
+  font-weight: var(--weight-black);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition: var(--transition-tint);
+}
+nav.tabs a:hover { text-decoration: none; }
+
+nav.tabs.main a {
+  background: var(--ink);
+  color: var(--white);
+  padding: 0.7rem 0.5rem 0.85rem;
+  /* Grows gently and reaches full size at ~1050px: an upright tablet (~830px)
+     gets ~15px, landscape tablets and desktops the full 1.15rem. */
+  font-size: clamp(0.8rem, 1.6vw + 0.1rem, 1.15rem);
+}
+nav.tabs.main a:hover { background: #2a2a2a; }
+nav.tabs.main a.gear { flex: 0 0 3.5rem; font-size: 1.2rem; }
+/* Import: a glyph, not a word, so it reads as an action next to the destinations. */
+nav.tabs.main a.plus { flex: 0 0 3.5rem; font-size: 1.4rem; }
+nav.tabs.sub a {
+  background: var(--grey-200);
+  color: var(--ink);
+  padding: 0.5rem 0.5rem 0.6rem;
+  font-size: clamp(0.78rem, 1.3vw + 0.15rem, 0.95rem); /* full size at ~985px */
+}
+nav.tabs.sub a:hover { background: var(--grey-300); }
+nav.tabs a.before-active { border-bottom-right-radius: var(--radius-lg); }
+nav.tabs a.after-active { border-bottom-left-radius: var(--radius-lg); }
+nav.tabs a.active.first { border-bottom-left-radius: var(--radius-lg); }
+nav.tabs a.active.last { border-bottom-right-radius: var(--radius-lg); }
+/* The sub row sits a step below the section row, on white, so white shows above
+   it too: the grey next to the active screen rounds its top corner as well. */
+nav.tabs.sub { padding-top: var(--space-3); }
+nav.tabs.sub a.before-active { border-top-right-radius: var(--radius-lg); }
+nav.tabs.sub a.after-active { border-top-left-radius: var(--radius-lg); }
+/* After both rows' own fills, so it outranks them at equal specificity. */
+nav.tabs a.active,
+nav.tabs a.active:hover {
+  background: var(--white);
+  color: var(--ink);
+}
+
+/* Count of transactions waiting to be categorized: inverts against its tab. */
+.badge {
+  display: inline-block;
+  padding: 0.05rem 0.4rem;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--white);
+  font-size: 0.72rem;
+  font-weight: var(--weight-black);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+nav.tabs.main a:not(.active) .badge {
+  background: var(--white);
+  color: var(--ink);
+}
+
+/* No cards: a section is held together by the space around it, not a box. */
+.card {
+  margin-bottom: var(--space-14);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--gap-section);
+  margin-bottom: var(--space-14);
+}
+.tile .label {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+.tile .value {
+  /* Full size from ~1070px; narrower windows scale down rather than wrap. */
+  font-size: clamp(var(--text-xl), 3vw, var(--text-2xl));
+  white-space: nowrap;
+  font-weight: var(--weight-black);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-tight);
+  margin-top: 0.3rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Read by screen readers only: the page already says it some other way. */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Chart type. Value labels sit flush left ON their gridline, which runs the full
+   width, so a chart starts where the text above it starts. */
+svg .ax { fill: var(--muted); font-size: 10px; font-variant-numeric: tabular-nums; }
+svg.plot { width: 100%; height: auto; display: block; overflow: visible; }
+
+/* ===== Page + section primitives =====
+   Every screen opens with .page-head and every block opens with .section-head,
+   so headers, gaps and the type scale come from here and not from per-page
+   inline margins. Spacing between blocks is .card's margin-bottom, nowhere else. */
+.page-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-9);
+}
+.page-head h1 { margin: 0; font-size: var(--text-lg); }
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-6);
+  margin-bottom: var(--space-5);
+}
+.section-head > h2 { margin: 0; }
+/* The right-hand end of a header: a cross-link, a total. */
+.section-head > .aside { margin-left: auto; }
+
+/* Type scale: three roles besides the headings. */
+.t-label {
+  color: var(--muted);
+  font-size: var(--text-micro);
+}
+.t-small { font-size: var(--text-small); }
+.ink { color: var(--ink); }
+.t-sub { font-size: var(--text-body-size); font-weight: 400; color: var(--muted); }
+
+.legend { display: inline-flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); font-size: var(--text-small); color: var(--ink-2); }
+.key { display: inline-flex; align-items: center; gap: 0.3rem; }
+.tick { width: 2px; height: 12px; display: inline-block; }
+.tick.budget { background: var(--ink); }
+.tick.avg { border-left: 2px dashed var(--muted); }
+.line-key { width: 16px; height: 0; display: inline-block; }
+.line-key.solid { border-top: 2px solid var(--accent); }
+.line-key.dotted { border-top: 2px dashed var(--muted); }
+
+/* A line the owner must act on: heavier than the headings around it. */
+.notice {
+  display: block;
+  margin-bottom: var(--space-9);
+  padding: var(--space-4) var(--space-7);
+  border: var(--border-heavy);
+  border-radius: var(--radius-lg);
+}
+
+table.data {
+  width: 100%;
+  border-collapse: collapse;
+}
+table.data th {
+  text-align: left;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: var(--weight-bold);
+  padding: 0.4rem 0.5rem;
+  border-bottom: var(--border-heavy);
+}
+table.data td {
+  padding: 0.5rem 0.5rem;
+  border-bottom: var(--border-thin);
+  vertical-align: middle;
+}
+td.num, th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.pos { color: var(--good); }
+.neg { color: var(--bad); }
+
+/* Form controls: the one place a thin grey border is allowed. */
+input, select, textarea {
+  font: inherit;
+  color: var(--ink);
+  background: var(--white);
+  border: var(--border-thin);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.6rem;
+}
+input:focus, select:focus, textarea:focus, button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+input[type='checkbox'], input[type='radio'] { accent-color: var(--ink); }
+
+/* Buttons. default = grey, primary = black, ghost = bare pill, cartoon = the
+   loud one (thick frame, hard shadow, lift). Flat things darken, framed things lift. */
+button {
+  font: inherit;
+  font-weight: var(--weight-bold);
+  text-transform: lowercase;
+  color: var(--ink);
+  background: var(--surface-sunken);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.85rem;
+  cursor: pointer;
+  transition: var(--transition-tint);
+}
+button:hover { background: #e4e4e7; }
+button:disabled { opacity: 0.35; cursor: default; }
+button:disabled:hover { background: var(--surface-sunken); }
+
+button.primary {
+  background: var(--ink);
+  color: var(--white);
+}
+button.primary:hover { background: #2a2a2a; }
+button.primary:disabled:hover { background: var(--ink); }
+
+button.ghost {
+  background: transparent;
+  color: var(--ink-2);
+  padding: 0.3rem 0.55rem;
+  border-radius: var(--radius-pill);
+}
+button.ghost:hover {
+  background: var(--surface-sunken);
+  color: var(--ink);
+}
+/* A ghost button that has opened its inline panel (split, offset). */
+button.ghost.active {
+  background: var(--ink);
+  color: var(--white);
+}
+
+button.danger {
+  background: var(--surface-sunken);
+  color: var(--bad);
+  box-shadow: inset 0 0 0 1.5px var(--bad);
+}
+button.danger:hover { background: var(--bad); color: var(--white); }
+
+button.cartoon {
+  background: var(--white);
+  color: var(--black);
+  border: var(--border-heaviest);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  padding: 0.55rem 1.1rem;
+  font-weight: var(--weight-black);
+  transition: var(--transition-press);
+}
+button.cartoon:hover:not(:disabled) {
+  background: var(--white);
+  transform: var(--lift-hover);
+  box-shadow: var(--shadow-hover);
+}
+button.cartoon:active:not(:disabled) {
+  transform: var(--press);
+  box-shadow: var(--shadow-sm);
+}
+
+.row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.error {
+  color: var(--bad);
+  font-size: 0.85rem;
+}
+.muted {
+  color: var(--muted);
+}
+.spacer { flex: 1; }
+
+/* Horizontal magnitude bars (spending by category) */
+.hbar-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 200px) 1fr 90px;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.25rem 0;
+}
+.hbar-track {
+  height: 14px;
+  position: relative;
+}
+.hbar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--accent);
+  border-radius: 0 var(--radius-xs) var(--radius-xs) 0; /* rounded data-end, flat baseline end */
+  min-width: 2px;
+}
+.hbar-label {
+  font-size: 0.9rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hbar-value {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.88rem;
+  color: var(--ink-2);
+}
+
+/* Horizontal scroller for a table that is genuinely a matrix (heat map,
+   projection): on a phone it bleeds to the screen edge so the first column
+   isn't lost behind a gutter, and the first column pins so rows stay named. */
+.scroll-x {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.scroll-x.pin th:first-child,
+.scroll-x.pin td:first-child {
+  position: sticky;
+  left: 0;
+  background: var(--white);
+  z-index: 1;
+}
+
+/* ===== Phone =====
+   One breakpoint, matched by lib/viewport.svelte.ts. The rules below curate
+   rather than squeeze: tabs scroll instead of shrinking, tables restack into
+   rows a thumb can read, forms wrap two-up, charts keep their type legible. */
+@media (max-width: 640px) {
+  .layout {
+    padding: var(--space-7) var(--space-7) 2.5rem;
+  }
+  h1 { font-size: 1.15rem; }
+
+  /* Tabs keep their size and the row scrolls; the active tab is scrolled into
+     view by App.svelte. The stripe still runs edge to edge: every tab grows to
+     fill spare width, and only overflows when the labels genuinely don't fit. */
+  nav.tabs {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav.tabs::-webkit-scrollbar { display: none; }
+  nav.tabs a { flex: 1 0 auto; }
+  nav.tabs.main a { font-size: 0.95rem; padding: 0.6rem 0.9rem 0.75rem; }
+  nav.tabs.main a.gear { flex: 0 0 3rem; }
+  nav.tabs.main a.plus { flex: 0 0 3rem; }
+  nav.tabs.sub a { font-size: 0.85rem; padding: 0.45rem 0.9rem 0.55rem; }
+  nav.tabs.sub { padding-top: var(--space-2); }
+
+  .card { margin-bottom: var(--space-12); }
+
+  .tiles {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6) var(--space-7);
+    margin-bottom: var(--space-12);
+  }
+  .tile .value { font-size: var(--text-xl); white-space: nowrap; }
+  /* A legend never shares a line with the title on a phone. */
+  .section-head > .legend { flex-basis: 100%; order: 2; }
+
+  /* Forms: every control shares a two-up grid; a text input that asked for
+     flex:1 takes the whole line. Inline widths are ignored (flex-basis wins). */
+  .row { gap: var(--space-2); }
+  form.row > input,
+  form.row > select,
+  form.row > .catpicker,
+  form.row > label,
+  form.row > .signtoggle {
+    flex: 1 1 calc(50% - var(--space-2)) !important;
+    min-width: 0 !important;
+    width: auto !important;
+  }
+  form.row > input[type='text']:not([inputmode]),
+  form.row > .catpicker,
+  form.row > input[type='search'] {
+    flex-basis: 100% !important;
+  }
+  form.row > button { flex: 1 1 auto; }
+  form.row > .spacer { display: none; }
+  /* 16px stops iOS zooming into a field on focus. A select is as wide as its
+     longest option; cap it so a long category name can't widen the page. */
+  input, select, textarea { font-size: 16px; max-width: 100%; }
+  .row > select { min-width: 0; }
+  /* Cross-links to other screens duplicate the tabs, which are one thumb away. */
+  .xlink { display: none; }
+  .catpicker input { font-size: 16px; }
+
+  /* Thumb-sized icon buttons. */
+  button.ghost { padding: 0.45rem 0.6rem; }
+
+  table.data th, table.data td { padding: 0.45rem 0.35rem; }
+  .scroll-x { margin-inline: calc(-1 * var(--space-7)); padding-inline: var(--space-7); }
+  /* With a pinned column only the right side bleeds: in a left gutter the cells
+     slid back into view on the far side of the names. */
+  .scroll-x.pin { margin-left: 0; padding-left: 0; }
+
+  /* Stacked table: the head goes, each row becomes a small grid whose areas
+     the page assigns per column. Empty cells collapse so a missing badge
+     doesn't leave a hole. */
+  table.data.stack thead { display: none; }
+  table.data.stack,
+  table.data.stack tbody { display: block; }
+  table.data.stack tr {
+    display: grid;
+    gap: 0.15rem var(--space-3);
+    align-items: center;
+    padding: 0.55rem 0;
+    border-bottom: var(--border-thin);
+  }
+  table.data.stack td {
+    display: block;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  table.data.stack td:empty { display: none; }
+  table.data.stack td.num { text-align: right; }
+  table.data.stack td.actions { display: flex; flex-wrap: wrap; gap: 0.1rem; }
+  table.data.stack tr.expand { display: block; padding: 0.3rem 0 0.6rem; }
+  table.data.stack tr.expand td { display: block; }
+
+  /* Magnitude bars: label on its own line, bar and value beneath it. */
+  .hbar-row {
+    grid-template-columns: 1fr 5.5rem;
+    gap: 0.1rem 0.5rem;
+  }
+  .hbar-row .hbar-label { grid-column: 1 / -1; }
+}
+
+/* ===== Phone nav =====
+   The markup is phone-gated in App.svelte, so these rules sit outside the media
+   query and simply never match on a wide window. */
+
+/* --- the phone nav: folder tabs stood on end at the screen edge -------------
+   The strip overlays the sheet and slides out of the way. The main run leaves
+   8px of ITSELF behind rather than a border, so the closed spine is the tabs:
+   black where a section isn't open, white where one is. */
+.sidenav {
+  position: fixed;
+  top: 0;
+  height: 100vh;
+  z-index: 50;
+  display: flex;
+  transition: translate 200ms ease;
+}
+.sidenav.main-strip.left { left: 0; translate: calc(-100% + 8px) 0; }
+/* The sub strip leaves nothing behind. */
+.sidenav.sub-strip { align-items: center; }
+.sidenav.sub-strip.right { right: 0; translate: 100% 0; }
+/* One rule per closed rule, at matching specificity and after it. A bare
+   `.sidenav.shown` loses to `.sidenav.main-strip.left`, and the strip stays
+   shut however often you tap the handle. */
+.sidenav.main-strip.left.shown,
+.sidenav.sub-strip.right.shown { translate: 0 0; }
+
+.sidenav .col {
+  display: flex;
+  flex-direction: column;
+  background: var(--white); /* what a neighbour's rounded corner reveals */
+  overflow-y: auto; /* safety valve: a landscape phone is shorter than the labels */
+  scrollbar-width: none;
+}
+.sidenav .col::-webkit-scrollbar { display: none; }
+/* A closed strip is inert: the 8px spine is a real tab, and an edge brush would
+   otherwise navigate. The handle (and a long press) is the way back. */
+.sidenav:not(.shown) .col a { pointer-events: none; }
+/* The main run shares the height the way the desktop row shares the width, and
+   never shrinks: a squeezed tab would clip its standing label. */
+.sidenav .col.main { height: 100%; }
+.sidenav .col.main a { flex: 1 0 auto; }
+/* The sub strip does NOT stretch. Full-height sub tabs put the active one's
+   white knockout over half the edge, and the strip stops reading as a strip. */
+.sidenav .col.sub { flex: 0 0 auto; }
+.sidenav .col.sub a { flex: 0 0 auto; }
+
+.sidenav a {
+  display: flex;
+  flex-direction: column-reverse; /* badge above the standing label */
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  text-transform: lowercase;
+  font-weight: var(--weight-black);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition: var(--transition-tint);
+}
+.sidenav a:hover { text-decoration: none; }
+/* Bottom-to-top text. On the span, never the <a>: rotating the tab would rotate
+   its notch corners with it. */
+.sidenav a .up {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+.sidenav .col.main a {
+  background: var(--ink);
+  color: var(--white);
+  padding: 1.1rem 0.5rem; /* the 0.5rem is what stays on screen as the spine */
+  font-size: 0.95rem;
+}
+.sidenav .col.main a.glyph { padding: 0.7rem 0.5rem; font-size: 1.2rem; }
+.sidenav .col.sub a {
+  background: var(--grey-200);
+  color: var(--ink);
+  padding: 0.9rem 0.45rem;
+  font-size: 0.85rem;
+}
+
+/* The notch. One rule: the inactive tabs are ONE continuous block, so the only
+   corners that round are the two that touch the active tab and the two ends of
+   the strip. Rounding a tab's far side as well — which is what "make the sub
+   strip free-standing" naively means — puts a notch between two inactive tabs
+   and breaks the line. The corner belongs to the neighbour, never to the
+   active tab. Inner = page-facing, i.e. away from the screen edge. */
+.sidenav.right a.before-active { border-bottom-left-radius: var(--radius-lg); }
+.sidenav.right a.after-active { border-top-left-radius: var(--radius-lg); }
+.sidenav.left a.before-active { border-bottom-right-radius: var(--radius-lg); }
+.sidenav.left a.after-active { border-top-right-radius: var(--radius-lg); }
+/* The sub strip floats clear of the screen's top and bottom, so its two ends
+   round unconditionally — whoever is active. The full-bleed desktop rows never
+   needed this: their ends run off the screen.
+   Longhand only: a border-radius shorthand here would reset the notch corner
+   that .before-active just set on the same tab (active = 1 makes tab 0 both). */
+.sidenav.right .col.sub a.first { border-top-left-radius: var(--radius-lg); }
+.sidenav.right .col.sub a.last { border-bottom-left-radius: var(--radius-lg); }
+.sidenav.left .col.sub a.first { border-top-right-radius: var(--radius-lg); }
+.sidenav.left .col.sub a.last { border-bottom-right-radius: var(--radius-lg); }
+
+/* Matches the fills' specificity (.sidenav .col.main a) and comes after them,
+   so the knockout wins. A shorter selector silently loses to .col.main. */
+.sidenav .col a.active,
+.sidenav .col a.active:hover {
+  background: var(--white);
+  color: var(--ink);
+}
+.sidenav .col.main a:not(.active) .badge {
+  background: var(--white);
+  color: var(--ink);
+}
+
+/* The handle. It sits OFF the spine, not on it: stemming from the line put a
+   black stub against whichever tab happened to be open, and against a knocked-out
+   one (budget, mid-height) it read as a smear. Detached, it is its own object.
+   The button is the touch target; the ::before is the only thing painted, so it
+   can shrink to a dot when the tabs are away without shrinking the tap area. */
+.sidetoggle {
+  position: fixed;
+  /* Level with the middle of the selected tab, so the dot reads as that tab's
+     handle. SideNav.svelte measures the active tab and sets --dot-y; the box is
+     centred on it with `translate`. */
+  top: var(--dot-y, 22px);
+  translate: 0 -50%;
+  z-index: 51;
+  width: 34px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--white);
+  font-family: inherit;
+  font-weight: var(--weight-black);
+  font-size: 1.05rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  transition: left 200ms ease, right 200ms ease, top 200ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+/* The global `button:hover` grey out-ranks the bare `background: none` above, and
+   on a touch screen :hover sticks after a tap — a grey square left around the dot.
+   Same specificity as that rule, after it; the focus ring is for keyboards only
+   (a tapped button gets :focus-visible on some phones too, so drop it here). */
+.sidetoggle:hover,
+.sidetoggle:active,
+.sidetoggle:focus,
+.sidetoggle:focus-visible {
+  background: none;
+  outline: none;
+}
+.sidetoggle::before {
+  content: '';
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--ink);
+  transition:
+    width 200ms ease,
+    height 200ms ease,
+    opacity 200ms ease;
+}
+/* An SVG path, not a rotated pair of borders and not a '‹' glyph. Both of those
+   put their ink off the centre of their own box — the glyph through its side
+   bearings, the borders because the chevron occupies one half of the square —
+   and centring the box then leaves the mark visibly off. Here the path is drawn
+   symmetric about the middle of its own viewBox (x 9→15, y 5→19 of 24, round
+   caps growing both ends equally), so centring the box centres the mark. */
+.sidetoggle .chev {
+  position: relative;
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: opacity 120ms ease;
+}
+.sidetoggle .chev.right { scale: -1 1; }
+/* Closed: a dot. The chevron is a label for an open strip — with the tabs away
+   there is nothing to point back at, and the press-and-hold opens it anyway. */
+.sidetoggle:not(.shown)::before {
+  width: 9px;
+  height: 9px;
+  opacity: 0.5;
+}
+.sidetoggle:not(.shown) .chev { opacity: 0; }
+/* Closed, it stands a little off the spine rather than straddling it; open, a
+   gap short of the tabs. */
+.sidetoggle.left { left: -6px; } /* tuned on the phone: the 9px dot, centred in its 34px box, sits almost on the 8px spine */
+.sidetoggle.left.shown { left: calc(var(--strip-w, 44px) + var(--space-2)); }
+
+/* Keep body text off the spine on the left and off the sub strip on the right. */
+.layout.nav-side {
+  /* The 8px spine is part of the left margin, so the left gutter is the spine
+     plus the same gutter the right has: text sits equally far from both edges
+     of what is left of the screen. */
+  padding-inline: var(--space-7);
+  /* The open strips are walls: they squeeze the page instead of covering it.
+     --wall-l/--wall-r are set by SideNav.svelte (0 when the strips are away);
+     --wall-l already includes the room the handle needs beside the strip. */
+  padding-left: calc(var(--space-7) + 8px + var(--wall-l, 0px));
+  padding-right: calc(var(--space-7) + var(--wall-r, 0px));
+  transition: padding 200ms ease;
+}
+
+/* Disclosure: prose that explains rather than informs stays folded. */
+details.how { margin-bottom: var(--space-5); }
+details.how > summary { cursor: pointer; }
+
+/* Overflow menu for rare row actions. */
+details.more { display: inline-block; position: relative; }
+details.more > summary { list-style: none; cursor: pointer; display: inline-block; padding: 0 var(--space-3); }
+details.more > summary::-webkit-details-marker { display: none; }
+details.more .more-menu {
+  position: absolute; right: 0; z-index: 5;
+  display: flex; flex-direction: column; align-items: stretch;
+  background: var(--surface); border: var(--border-heavy); border-radius: var(--radius-lg);
+  padding: var(--space-2);
+}
+
+/* View switches (chart/table, numbers): a visible control, not loose text. */
+button.toggle {
+  border: var(--border-thin, 1px solid var(--ink));
+  border-radius: var(--radius-pill, 999px);
+  padding: 0.1rem var(--space-5);
+  font-size: var(--text-small);
+  margin-left: auto;
+}
+
+/* A total closes its table: heavier rule, ink weight, a tinted band. */
+table.data tr.totalrow td {
+  border-top: 2px solid var(--ink);
+  font-weight: 700;
+  background: var(--surface-sunken);
+}
+

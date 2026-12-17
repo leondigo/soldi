@@ -1,0 +1,58 @@
+{
+  "$comment": [
+    "A neutral starting taxonomy for a fresh Soldi database, applied by",
+    "`npm run seed:starter`. It is OPT-IN: a bare database is a perfectly valid",
+    "state and every screen handles it (see DECISIONS.md, phase 16).",
+    "",
+    "Edit this file before seeding, or skip it and build your taxonomy in the",
+    "Categories screen. It is deliberately generic: a good taxonomy is",
+    "intent-based and personal, so treat this as a floor, not a model.",
+    "",
+    "structural:true marks the two categories migrations 0010 and 0012 already",
+    "created (is_advance / is_interest). They are never inserted again - they",
+    "are renamed and filed into the right group."
+  ],
+  "groups": [
+    { "name": "Income",                "sort_order": 0 },
+    { "name": "Food & drink",          "sort_order": 1 },
+    { "name": "Home",                  "sort_order": 2 },
+    { "name": "Transport",             "sort_order": 3 },
+    { "name": "Bills & subscriptions", "sort_order": 4 },
+    { "name": "Health & personal",     "sort_order": 5 },
+    { "name": "Shopping & leisure",    "sort_order": 6 },
+    { "name": "Finance & other",       "sort_order": 7 }
+  ],
+  "categories": [
+    { "group": "Income", "name": "salary",           "kind": "income",  "shortcode": "sal" },
+    { "group": "Income", "name": "freelance",        "kind": "income",  "shortcode": "free" },
+    { "group": "Income", "name": "gifts received",   "kind": "income",  "shortcode": "gift" },
+    { "group": "Income", "name": "interest",         "kind": "income",  "shortcode": "int", "structural": "is_interest" },
+
+    { "group": "Food & drink", "name": "groceries",  "kind": "expense", "shortcode": "groc" },
+    { "group": "Food & drink", "name": "dining out", "kind": "expense", "shortcode": "dine" },
+    { "group": "Food & drink", "name": "coffee & snacks", "kind": "expense", "shortcode": "cafe" },
+    { "group": "Food & drink", "name": "drinks",     "kind": "expense", "shortcode": "drink" },
+
+    { "group": "Home", "name": "rent",               "kind": "expense", "shortcode": "rent" },
+    { "group": "Home", "name": "utilities",          "kind": "expense", "shortcode": "util" },
+    { "group": "Home", "name": "household",          "kind": "expense", "shortcode": "house" },
+
+    { "group": "Transport", "name": "public transport", "kind": "expense", "shortcode": "trans" },
+    { "group": "Transport", "name": "fuel & car",    "kind": "expense", "shortcode": "car" },
+    { "group": "Transport", "name": "travel",        "kind": "expense", "shortcode": "travel" },
+
+    { "group": "Bills & subscriptions", "name": "subscriptions", "kind": "expense", "shortcode": "subs" },
+    { "group": "Bills & subscriptions", "name": "phone & internet", "kind": "expense", "shortcode": "phone" },
+
+    { "group": "Health & personal", "name": "health", "kind": "expense", "shortcode": "health" },
+    { "group": "Health & personal", "name": "personal care", "kind": "expense", "shortcode": "care" },
+
+    { "group": "Shopping & leisure", "name": "shopping", "kind": "expense", "shortcode": "shop" },
+    { "group": "Shopping & leisure", "name": "entertainment", "kind": "expense", "shortcode": "fun" },
+    { "group": "Shopping & leisure", "name": "gifts given", "kind": "expense", "shortcode": "gifts" },
+
+    { "group": "Finance & other", "name": "fees",     "kind": "expense", "shortcode": "fees" },
+    { "group": "Finance & other", "name": "other",    "kind": "expense", "shortcode": "other" },
+    { "group": "Finance & other", "name": "advances", "kind": "expense", "shortcode": "adv", "structural": "is_advance" }
+  ]
+}

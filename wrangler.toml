@@ -1,0 +1,35 @@
+# Soldi — Cloudflare Worker config.
+#
+# The Deploy to Cloudflare button reads this file: it creates the D1 database and
+# writes its id below in your copy of the repo. "Update Soldi" never overwrites
+# your copy of this file. Secrets are never here (see .dev.vars.example).
+
+name = "soldi"
+main = "src/index.ts"
+compatibility_date = "2025-10-01"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*", "/tg/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "soldi"
+database_id = "4c6ad684-d053-473a-b751-03b7478eb4bd"   # filled in by the Deploy button, or: npx wrangler d1 create soldi
+migrations_dir = "migrations"
+
+# The daily job that books recurring items and interest.
+[triggers]
+crons = ["0 5 * * *"]
+
+# Non-secret config. Secrets are Wrangler secrets — never here.
+[vars]
+# How you sign in:
+#   "code"   — the default. One secret, SETUP_CODE: at least 20 characters,
+#              typed once on each device. Changing it signs out every device.
+#   "access" — Cloudflare Access in front of the Worker. Fill in the two lines below.
+AUTH_MODE = "code"
+# ACCESS_TEAM_DOMAIN = ""   # e.g. yourteam.cloudflareaccess.com
+# ACCESS_AUD = ""           # the Access application's Audience (AUD) tag

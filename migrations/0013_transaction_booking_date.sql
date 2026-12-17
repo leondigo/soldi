@@ -1,0 +1,22 @@
+-- Phase 14: the ledger date is the day you SPENT the money.
+--
+-- N26 (and most banks) give two dates per row: a value date — the day the money
+-- actually moved for you — and a booking/clearing date, which for card
+-- presentments lands 1-3 days later. The importer had been recording the
+-- BOOKING date, so purchases drifted forward by a day or two, and occasionally
+-- across a month boundary into the wrong budget month.
+--
+-- transactions.date now holds the value date. This column keeps the bank's own
+-- booking date whenever it differs, for two reasons:
+--   1. the change is otherwise irreversible — the value date lives only in the
+--      original CSV, never in the DB, so without this there is no way back;
+--   2. reconciling against the bank app's day-by-day balance needs the date the
+--      bank thinks it moved.
+-- It is audit data only. No spending, budget, forecast or balance query reads
+-- it; `date` remains the single date the app computes on.
+--
+-- Existing rows imported before this migration still carry booking dates in
+-- `date`. They cannot be repaired in SQL — the value date is not in the DB.
+-- Run `npm run fix:dates` against the original CSV export to generate the
+-- repair (it also recomputes import_hash, which contains the date).
+ALTER TABLE transactions ADD COLUMN booking_date TEXT;

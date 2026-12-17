@@ -1,0 +1,8 @@
+Umsatzanzeige;Konto DE12 3456 7890 1234 5678 00
+Buchungstag;Wertstellung;Auftraggeber/Empfänger;Verwendungszweck;Betrag;Währung
+03.06.2026;02.06.2026;Bäckerei Müller;Brötchen;-4,80;EUR
+04.06.2026;04.06.2026;REWE SAGT DANKE 4411;Einkauf;-52,19;EUR
+05.06.2026;05.06.2026;Sparkasse Geldautomat;Bargeldauszahlung;-100,00;EUR
+28.06.2026;28.06.2026;Arbeitgeber GmbH;Lohn 06/2026;2.450,00;EUR
+30.06.2026;30.06.2026;Stadtwerke Köln;Strom Juni;-1.089,50;EUR
+Saldo zum 30.06.2026;;;;1.203,51;EUR

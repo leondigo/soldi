@@ -1,0 +1,96 @@
+/* Menefreghista — the whole token layer in one file.
+   Fix the two @font-face url() paths below to wherever you put fonts/. */
+
+@font-face{font-family:"Helvetica Rounded";src:url("./fonts/HelveticaRoundedLTStd-Bd.woff2") format("woff2"),url("./fonts/HelveticaRoundedLTStd-Bd.woff") format("woff");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Helvetica Rounded";src:url("./fonts/HelveticaRoundedLTStd-Black.woff2") format("woff2"),url("./fonts/HelveticaRoundedLTStd-Black.woff") format("woff");font-weight:800 900;font-style:normal;font-display:swap}
+
+:root{
+/* ===== COLORS ===== */
+/* Primaries — a literal RYB triad. These three are the palette. */
+--red:#FE2712;--blue:#0247FE;--yellow:#FEFE33;
+/* Secondaries — mixes of the primaries. Use sparingly, never all six at once. */
+--purple:#8601AF;/* red + blue */
+--green:#66B032;/* blue + yellow */
+--orange:#FB9902;/* yellow + red */
+/* Ink & paper — everything not a primary is black, white or one grey. */
+--black:#000000;--ink:#0a0a0a;--white:#ffffff;
+--grey-100:#f4f4f5;--grey-200:#e6e6e6;--grey-300:#d4d4d8;--grey-500:#8a8a8e;--grey-600:#5c5c61;
+
+/* Semantic aliases */
+--surface:var(--white);--surface-sunken:var(--grey-100);--surface-inverse:var(--ink);
+--text-body:var(--ink);--text-muted:var(--grey-500);--text-inverse:var(--white);
+--text-on-primary:var(--white);
+--line:var(--grey-200);--line-heavy:var(--black);
+--accent:var(--black);/* the interaction colour is black, not a hue */
+--action:var(--red);/* reserve red for the single "do it" affordance per screen */
+--focus:var(--black);
+--highlight:var(--red);/* the primary currently in play, if you rotate them */
+--warn:#b45309;--bad:#b91c1c;--good:#15803d;
+
+/* ===== TYPOGRAPHY ===== */
+--font-core:"Helvetica Rounded","Helvetica Neue",Helvetica,Arial,system-ui,-apple-system,sans-serif;
+/* Only two real weights exist. 700 = everything; 800/900 = numbers & nav. */
+--weight-bold:700;
+--weight-black:800;
+/* rem, 16px base */
+--text-micro:.68rem;--text-caption:.74rem;--text-small:.82rem;--text-body-size:.9rem;
+--text-md:1rem;--text-lg:1.15rem;--text-xl:1.4rem;--text-2xl:2rem;--text-3xl:3rem;
+/* Fluid display sizes — hero figures and full-viewport panes */
+--text-hero:clamp(2.6rem,8vw,5.5rem);
+--text-pane:6vw;
+--leading-tight:1;
+--leading-snug:1.25;
+--leading-body:1.45;
+--leading-loose:1.5;
+--tracking-tight:-.03em;
+--tracking-caps:.06em;
+--case-ui:lowercase; /* nav, buttons, labels are lowercase */
+
+/* ===== SPACING ===== */
+/* rem steps — deliberately not a doubling scale */
+--space-1:.25rem;--space-2:.4rem;--space-3:.5rem;--space-4:.6rem;--space-5:.75rem;
+--space-6:.9rem;--space-7:1rem;--space-8:1.25rem;--space-9:1.5rem;--space-10:1.8rem;
+--space-11:2rem;--space-12:2.2rem;--space-14:3rem;--space-16:4rem;
+--gutter-page:1.5rem;/* page horizontal padding */
+--gap-toolbar:.5rem;--gap-grid:1rem;--gap-section:1.5rem;
+--measure:36ch;
+--measure-mobile:18ch;
+
+/* ===== SHAPE ===== */
+/* Radii: cartoonish, generous, never 4px-grid-snapped */
+--radius-xs:5px;--radius-sm:8px;--radius-md:10px;--radius-lg:14px;--radius-xl:18px;
+--radius-2xl:28px;--radius-pill:999px;
+/* The one border language: thick black. 3px = small, 4px = big. */
+--border-thin:1.5px solid var(--line);
+--border-heavy:3px solid var(--black);
+--border-heaviest:4px solid var(--black);
+/* Cartoon drop shadow — hard, black, offset, no blur. Never a soft grey shadow. */
+--shadow-sm:2px 2px 0 var(--black);
+--shadow-md:3px 3px 0 var(--black);
+--shadow-lg:4px 4px 0 var(--black);
+--shadow-hover:6px 6px 0 var(--black);
+--lift-hover:translate(-2px,-2px);
+--press:translate(0,0);
+/* The only soft shadow in the whole system: under photography. */
+--shadow-image:0 3px 14px rgba(0,0,0,.09);
+
+/* ===== MOTION ===== */
+--dur-instant:0.1s;
+--dur-fast:0.15s;
+--dur-quick:0.18s;
+--dur-slow:0.4s;
+--ease:ease;
+--ease-out:ease-out;
+--ease-linear:linear;
+--transition-press:transform var(--dur-fast),box-shadow var(--dur-fast);
+--transition-tint:background var(--dur-quick) ease,color var(--dur-quick) ease;
+--transition-touch:color var(--dur-instant) linear;
+}
+
+@media (prefers-reduced-motion:reduce){:root{--dur-instant:0s;
+--dur-fast:0s;
+--dur-quick:0s;
+--dur-slow:0s;}}
+
+/* The spinner is the only looping animation the system allows. */
+@keyframes ds-spin{to{transform:rotate(360deg)}}

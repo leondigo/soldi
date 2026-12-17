@@ -1,0 +1,27 @@
+{
+  "$comment": [
+    "Starter merchant rules. Deliberately tiny and conservative, following the",
+    "same policy as the owner's own rule set: ONLY high-purity merchants get a",
+    "rule. A supermarket you also buy wine at, a corner shop, a cafe chain that",
+    "sells sandwiches - those are left to the manual inbox on purpose, because a",
+    "wrong auto-category is worse than an uncategorized row.",
+    "",
+    "Rules are kind-gated: a rule inherits its category's kind and only matches",
+    "transactions of that sign. `pattern` is matched case-insensitively against",
+    "raw_description; set is_regex to 1 for a regular expression.",
+    "",
+    "Your real rule set is personal - build it from your own inbox. This exists",
+    "so the first import is not 100% uncategorized."
+  ],
+  "rules": [
+    { "pattern": "netflix",   "category": "subscriptions", "payee_rename": "Netflix",   "priority": 10 },
+    { "pattern": "spotify",   "category": "subscriptions", "payee_rename": "Spotify",   "priority": 10 },
+    { "pattern": "disney",    "category": "subscriptions", "payee_rename": "Disney+",   "priority": 10 },
+    { "pattern": "patreon",   "category": "subscriptions", "payee_rename": "Patreon",   "priority": 10 },
+    { "pattern": "steam",     "category": "entertainment",  "payee_rename": "Steam",     "priority": 10 },
+    { "pattern": "airbnb",    "category": "travel",         "payee_rename": "Airbnb",    "priority": 10 },
+    { "pattern": "booking.com","category": "travel",        "payee_rename": "Booking.com","priority": 10 },
+    { "pattern": "ryanair",   "category": "travel",         "payee_rename": "Ryanair",   "priority": 10 },
+    { "pattern": "uber",      "category": "public transport","payee_rename": "Uber",     "priority": 10 }
+  ]
+}

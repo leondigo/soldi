@@ -1,0 +1,118 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>menefreghista — plain HTML reference</title><link rel="stylesheet" href="menefreghista.css"><style>
+*{box-sizing:border-box}
+body{margin:0;padding:var(--space-9);background:var(--white);color:var(--text-body);font-family:var(--font-core);font-weight:var(--weight-bold)}
+h1{font-size:var(--text-2xl);letter-spacing:var(--tracking-tight);margin:0 0 var(--space-3)}
+.sub{color:var(--grey-600);font-size:var(--text-small);margin:0 0 var(--space-11);max-width:var(--measure)}
+h2{font-size:var(--text-micro);text-transform:uppercase;letter-spacing:var(--tracking-caps);color:var(--grey-600);margin:var(--space-11) 0 var(--space-5)}
+.row{display:flex;flex-wrap:wrap;gap:var(--space-6);align-items:center}
+.stack{display:grid;gap:var(--space-5);max-width:420px}
+/* buttons */
+button{font-family:var(--font-core);cursor:pointer;border:none;text-align:center;font-weight:600;font-size:.85rem;padding:var(--space-3) var(--space-6);border-radius:var(--radius-sm);transition:var(--transition-tint)}
+.b-default{background:var(--surface-sunken);color:var(--text-body)}
+.b-default:hover{background:#e4e4e7}
+.b-primary{background:var(--ink);color:var(--white)}
+.b-primary:hover{background:#2a2a2a}
+.b-danger{background:var(--surface-sunken);color:var(--bad);border:1.5px solid var(--bad)}
+.b-danger:hover{background:var(--bad);color:var(--white)}
+.b-link{background:none;color:var(--grey-600);padding:0 .2rem;font-size:var(--text-small)}
+.b-link:hover{color:var(--text-body)}
+button[disabled]{opacity:.35;cursor:default}
+/* the cartoon button — the one that carries the look */
+.b-cartoon{background:var(--white);color:var(--black);border:var(--border-heaviest);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm);text-transform:lowercase;font-size:var(--text-md);padding:var(--space-4) var(--space-7);transition:var(--transition-press)}
+.b-cartoon:hover{transform:var(--lift-hover);box-shadow:var(--shadow-hover)}
+.b-cartoon:active{transform:var(--press);box-shadow:var(--shadow-sm)}
+.b-close{background:var(--white);color:var(--black);border:var(--border-heavy);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:var(--space-3) var(--space-5);transition:var(--transition-press)}
+.b-close:hover{transform:var(--lift-hover);box-shadow:var(--shadow-hover)}
+.b-close:active{transform:var(--press);box-shadow:var(--shadow-sm)}
+.b-icon{background:transparent;color:var(--grey-600);font-size:1.3rem;line-height:1;padding:.35rem .55rem;border-radius:var(--radius-pill)}
+.b-icon:hover{background:var(--surface-sunken);color:var(--text-body)}
+.spin{animation:ds-spin 1s linear infinite;display:inline-block}
+/* tabs — note the neighbour corner-rounding */
+.tabs{display:flex}
+.tabs button{flex:1;border-radius:0;background:var(--ink);color:var(--white);font-weight:var(--weight-black);font-size:clamp(.95rem,2.4vw,1.15rem);letter-spacing:-.01em;text-transform:lowercase;padding:.7rem .5rem .85rem}
+.tabs button:hover{background:#2a2a2a}
+.tabs button[aria-selected=true]{background:var(--white);color:var(--text-body)}
+.tabs button[aria-selected=true]:hover{background:var(--white)}
+.tabs button.pre-active{border-bottom-right-radius:var(--radius-lg)}
+.tabs button.post-active{border-bottom-left-radius:var(--radius-lg)}
+/* field — the only grey hairline in the system */
+label{display:grid;gap:var(--space-1);font-size:.78rem;color:var(--grey-600)}
+input,select{background:var(--white);color:var(--text-body);border:var(--border-thin);border-radius:var(--radius-sm);padding:var(--space-3) var(--space-4);font-size:var(--text-body-size);font-family:var(--font-core)}
+input:focus,select:focus{outline:2px solid var(--focus);outline-offset:1px}
+/* tag */
+.tag{font-size:.7rem;padding:.1rem .4rem;border-radius:var(--radius-xs);background:var(--surface-sunken);font-weight:600;color:var(--grey-600)}
+.tag.info{color:var(--blue)}.tag.good{color:var(--good)}.tag.warn{color:var(--warn)}.tag.bad{color:var(--bad)}
+/* progress */
+.bar{height:12px;background:var(--surface-sunken);border:var(--border-thin);border-radius:var(--radius-pill);overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--ink)}
+.bar>i.over{background:var(--bad)}
+/* dialogs */
+.dialogs{display:flex;gap:var(--space-9);flex-wrap:wrap}
+.sheet,.framed{background:var(--white);width:300px;padding:var(--space-8)}
+.sheet{border:1.5px solid var(--ink);border-radius:var(--radius-lg)}
+.framed{border:var(--border-heavy);border-radius:var(--radius-xl);box-shadow:var(--shadow-lg)}
+.dialogs h3{margin:0 0 var(--space-5);font-size:var(--text-lg);font-weight:var(--weight-black)}
+.dialogs p{margin:0 0 var(--space-6);font-size:var(--text-small);line-height:var(--leading-body);color:var(--grey-600)}
+.actions{display:flex;gap:var(--space-2);justify-content:flex-end}
+a{color:var(--blue)}a:hover{color:var(--red)}
+</style></head><body>
+
+<h1>menefreghista</h1>
+<p class="sub">The eight primitives in plain HTML and CSS — no framework, no build step. Every value comes from <code>menefreghista.css</code>. Hover and press things: the framed objects lift and push back in, the flat ones just darken.</p>
+
+<h2>buttons</h2>
+<div class="row">
+<button class="b-cartoon">press me</button>
+<button class="b-close">close</button>
+<button class="b-primary">save</button>
+<button class="b-default">upload</button>
+<button class="b-danger">delete</button>
+<button class="b-default" disabled="disabled">unavailable</button>
+<button class="b-link">skip</button>
+<button class="b-icon" title="add" aria-label="add">+</button>
+<button class="b-icon" title="refresh" aria-label="refresh"><span class="spin">⟳</span></button>
+</div>
+
+<h2>tabs — the primary chrome, no header above it</h2>
+<div class="tabs">
+<button aria-selected="false" class="pre-active">one</button>
+<button aria-selected="true">two</button>
+<button aria-selected="false" class="post-active">three</button>
+</div>
+
+<h2>fields</h2>
+<div class="row" style="align-items:flex-start">
+<label>label<input value="typed value" /></label>
+<label>select<select><option>one</option><option>two</option></select></label>
+</div>
+
+<h2>tags</h2>
+<div class="row">
+<span class="tag">neutral</span>
+<span class="tag info">info</span>
+<span class="tag good">good</span>
+<span class="tag warn">warn</span>
+<span class="tag bad">bad</span>
+</div>
+
+<h2>progress</h2>
+<div class="stack">
+<div class="bar"><i style="width:38%"></i></div>
+<div class="bar"><i class="over" style="width:100%"></i></div>
+</div>
+
+<h2>dialogs</h2>
+<div class="dialogs">
+<div class="sheet">
+<h3>the quiet variant</h3>
+<p>1.5px frame, 14px radius, no shadow. Dims the page behind it. For forms and anything read carefully.</p>
+<div class="actions"><button class="b-default">cancel</button><button class="b-primary">confirm</button></div>
+</div>
+<div class="framed">
+<h3>the loud variant</h3>
+<p>3px frame, hard shadow, and it does not dim the page behind it. For brand moments.</p>
+<div class="actions"><button class="b-cartoon">go on then</button><button class="b-cartoon">nah</button></div>
+</div>
+</div>
+
+</body></html>

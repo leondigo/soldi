@@ -1,0 +1,18 @@
+-- Debt titles on advances (TODO 7.2).
+--
+-- One night out is often several advances: 22 € for the dinner, 10 € for the
+-- taxi, 8 € for a round — and a coffee two days later that the same friend
+-- will "add to the tab". Each is its own row (they happened at different times,
+-- from different accounts), but nobody owes you three things: they owe you one
+-- debt.
+--
+-- `debt` is a free-text title — a person or an occasion, the app does not care
+-- which. Advance rows sharing a title read as ONE line on "Owed to me", with the
+-- items underneath, and one repayment can settle all of them (see
+-- src/lib/offsets.ts). Untitled advances stay one line each, exactly as before.
+--
+-- A plain column, not a `debts` table: the title has no life of its own (no
+-- balance, no dates — those are all computed from the rows), and a table would
+-- need create/rename/delete screens for something that is just a label. Only
+-- meaningful on advance rows; the API refuses it anywhere else.
+ALTER TABLE transactions ADD COLUMN debt TEXT;
